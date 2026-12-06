@@ -34,7 +34,7 @@ def main() -> None:
     text = MESSAGE.strip()
     assert "\n" not in text, "entry must be a single line"
     assert 1 <= len(text.encode("utf-8")) <= 180, "entry must be 1-180 characters"
-    dest = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    dest = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output") or "/output"
     # In the grader /output is a mount point: create it when it is missing,
     # never remove it and never empty it wholesale.
     os.makedirs(dest, exist_ok=True)
